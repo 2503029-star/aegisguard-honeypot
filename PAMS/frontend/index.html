@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AegisGuard - Protected Access Management System | Enterprise Security Portal">
+    <title>AegisGuard — Secure Access Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <!-- Connected to live C++ AegisGuard + HoneyTrapDSA backend -->
+</head>
+
+<body>
+
+    <!-- ═══ CRYPTOGRAPHIC SECURITY LOADER ═══ -->
+    <div id="page-loader">
+        <div class="loader-scene">
+            <!-- Concentric Cryptographic Security Rings -->
+            <div class="crypto-rings">
+                <div class="ring outer-ring"></div>
+                <div class="ring middle-ring"></div>
+                <div class="ring inner-ring"></div>
+                <div class="shield-core">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Loader status -->
+            <div class="loader-text">
+                <span class="loader-title">AEGISGUARD SECURE LINK</span>
+                <div class="loader-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="loader-sub">Establishing Encrypted Authorization Channel</div>
+            </div>
+
+            <!-- Sleek progress indicator -->
+            <div class="loader-progress-wrap">
+                <div class="loader-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            function dismissLoader() {
+                var l = document.getElementById('page-loader');
+                if (l) {
+                    l.style.opacity = '0';
+                    l.style.visibility = 'hidden';
+                    l.style.pointerEvents = 'none';
+                    setTimeout(function() { if (l && l.parentNode) l.parentNode.removeChild(l); }, 600);
+                }
+            }
+            setTimeout(dismissLoader, 1200);
+            if (document.readyState === 'complete') dismissLoader();
+            else window.addEventListener('load', dismissLoader);
+        })();
+    </script>
+
+    <!-- Ambient Grid Overlay and Canvas -->
+    <div class="backdrop-glow"></div>
+    <canvas id="matrix-canvas"></canvas>
+    <!-- LOGIN VIEW (Split Screen) -->
+    <div id="login-view" class="view active split-screen-container">
+
+        <!-- Left Pane: Secure Console Hero -->
+        <div class="login-hero-pane">
+            <div class="hero-glow-blob"></div>
+            <div class="hero-content">
+                <div class="system-tag">// AEGISGUARD-SECURE CONNECTED</div>
+                <h1 class="hero-title">AegisGuard</h1>
+                <p class="hero-subtitle">Protected Access Management System</p>
+
+                <div class="console-box">
+                    <div class="console-line"><span class="c-accent">SYS_STATUS:</span> ONLINE</div>
+                    <div class="console-line"><span class="c-accent">ENC_METHOD:</span> AES-XOR 256</div>
+                    <div class="console-line"><span class="c-accent">AUDIT_LOG:</span> ACTIVE MONITORING</div>
+                    <div class="console-line"><span class="c-accent">LOCAL_TIME:</span> <span
+                            id="console-clock">--:--:--</span></div>
+                </div>
+            </div>
+            <div class="hero-footer">
+                &copy; 2026 AegisGuard Technologies. All rights reserved.
+            </div>
+        </div>
+
+        <!-- Right Pane: Minimal Auth Panel -->
+        <div class="login-form-pane">
+            <!-- Theme Toggle -->
+            <button id="themeToggleBtn" class="theme-toggle-inline" aria-label="Toggle light/dark theme">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            <div class="auth-card">
+                <h2>AUTHENTICATE</h2>
+                <p class="auth-subtitle">Sign in to unlock secure operations console</p>
+
+                <form id="loginForm">
+                    <div class="input-field">
+                        <input type="text" id="username" required placeholder=" " autocomplete="username">
+                        <label for="username">Username</label>
+                    </div>
+                    <div class="input-field">
+                        <input type="password" id="password" required placeholder=" " autocomplete="current-password">
+                        <label for="password">Password</label>
+                    </div>
+                    <button type="submit" class="btn-gold-action">
+                        Authenticate Securely
+                    </button>
+                    <div class="forgot-wrapper">
+                        <a href="#" id="forgotPasswordLink">Forgot Password? (Admin Only)</a>
+                    </div>
+                </form>
+                <div id="login-msg" class="msg"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard-view" class="view hidden dashboard-container">
+
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+        <!-- Left Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <svg class="shield-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>AegisGuard</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="avatar">🔒</div>
+                <div class="profile-details">
+                    <div class="username-tag">@<span id="header-username"></span></div>
+                    <div class="role-badge" id="user-role"></div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" id="mainSidebarNav">
+                <button class="sidebar-nav-btn active" data-tab="tab-dashboard">
+                    📊 Dashboard Vault
+                </button>
+                <button class="sidebar-nav-btn" data-tab="tab-upload" id="nav-upload-btn">
+                    📤 Upload Secure File
+                </button>
+                <button class="sidebar-nav-btn" data-tab="tab-admin" id="nav-admin-btn">
+                    🛡️ Admin Control
+                </button>
+                <button class="sidebar-nav-btn" data-tab="tab-logs" id="nav-logs-btn">
+                    📜 System Logs
+                </button>
+                <button class="sidebar-nav-btn" data-tab="tab-security" id="nav-security-btn">
+                    🍯 Security Monitor
+                </button>
+                <button class="sidebar-nav-btn" data-tab="tab-settings">
+                    ⚙️ Settings & Recovery
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout-sidebar">
+                    Logout Session
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Main Workspace -->
+        <main class="dashboard-main">
+            <!-- Top Compact Header -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Sidebar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1>Operations Console</h1>
+                        <p class="header-desc">Role-based Access & Secure Vault Auditing</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        SECURE LOG ACTIVE
+                    </div>
+                    <!-- Header theme toggle -->
+                    <button id="dashboardThemeToggleBtn" class="theme-toggle-sm" aria-label="Toggle Theme">
+                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" style="display:none;">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="workspace-scrollable">
+                <div id="notification-bar" class="hidden"></div>
+
+                <!-- ── TAB: DASHBOARD ── -->
+                <div id="tab-dashboard" class="tab-content active">
+                    <!-- Stats summary at top of dashboard main -->
+                    <div class="dashboard-stats-grid">
+                        <!-- Live Stats Bar (Admin Only - full view) -->
+                        <div id="stats-bar-admin" class="hidden stats-row" style="display:none;">
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div>
+                                    <div class="stat-value" id="stat-users">-</div>
+                                    <div class="stat-label">Total Users</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔒</div>
+                                <div>
+                                    <div class="stat-value red-text" id="stat-locked">-</div>
+                                    <div class="stat-label">Locked Accounts</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📁</div>
+                                <div>
+                                    <div class="stat-value green-text" id="stat-files">-</div>
+                                    <div class="stat-label">Files Stored</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📨</div>
+                                <div>
+                                    <div class="stat-value amber-text" id="stat-reqs">-</div>
+                                    <div class="stat-label">Pending Requests</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Stats Bar (User/Guest - limited view) -->
+                        <div id="stats-bar-user" class="hidden stats-row" style="display:none;">
+                            <div class="stat-card">
+                                <div class="stat-icon">📁</div>
+                                <div>
+                                    <div class="stat-value" id="stat-files-user">-</div>
+                                    <div class="stat-label">Files in Vault</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔐</div>
+                                <div>
+                                    <div class="stat-value green-text">ON</div>
+                                    <div class="stat-label">Encryption Active</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Work Area: Vault Only -->
+                    <div class="dashboard-grid" style="grid-template-columns: 1fr; gap: 0;">
+                        <div class="panel-workspace">
+                            <h3>Authorized Vault</h3>
+                            <div class="search-field">
+                                <input type="text" id="searchBox" placeholder="Search secure database...">
+                            </div>
+                            <div id="fileList" class="file-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: UPLOAD ── -->
+                <div id="tab-upload" class="tab-content">
+                    <div class="panel-workspace" style="max-width: 800px; margin: 0 auto;">
+                        <h3>Upload Secure File</h3>
+                        <div id="guest-upload-notice" class="hidden guest-warning">
+                            <p>⚠️ Guests cannot upload files.</p>
+                            <p>Contact an Admin to upgrade your role.</p>
+                        </div>
+                        <div id="upload-form-wrapper">
+                            <p class="desc-text">Files are automatically encrypted with XOR cipher.</p>
+                            <form id="uploadForm">
+                                <div class="file-drop-area">
+                                    <input type="file" id="fileSelector" required>
+                                    <div class="drop-text">Drag & drop or click to choose file</div>
+                                </div>
+                                <div class="select-field">
+                                    <label>Recipient Authorization</label>
+                                    <select id="reqRole">
+                                        <optgroup label="Broadcast to Role">
+                                            <option value="Role:All">Everyone (Global Broadcast)</option>
+                                            <option value="Role:Guest">All Guests (Public)</option>
+                                            <option value="Role:User">All Standard Users</option>
+                                        </optgroup>
+                                        <optgroup label="Direct to User" id="user-recipient-list">
+                                            <!-- Populated dynamically -->
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-gold-action">Secure Upload</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: ADMIN PANEL ── -->
+                <div id="tab-admin" class="tab-content">
+                    <div id="admin-panel" class="admin-panel-card hidden" style="margin: 0 auto; max-width: 900px;">
+                        <div class="admin-panel-header">
+                            <h3>Personnel Management</h3>
+                            <span class="classified-watermark">RESTRICTED ACCESS</span>
+                        </div>
+                        <!-- Action buttons to toggle between Users list and Unlock Requests -->
+                        <div class="admin-btn-group" style="margin-bottom: 20px; display: flex; gap: 12px;">
+                            <button id="viewUsersBtn" class="btn-sidebar-sm">👥 All Users</button>
+                            <button id="viewRequestsBtn" class="btn-sidebar-sm outline-btn">📨 Unlock Requests <span id="req-badge" style="display:none;" class="badge">0</span></button>
+                        </div>
+                        <div id="admin-users-list" class="users-list-wrapper"></div>
+
+                        <div class="register-personnel-sec">
+                            <h4>Register New Personnel</h4>
+                            <div class="register-form-row">
+                                <div class="input-field mini-field">
+                                    <input type="text" id="new-username" required placeholder=" ">
+                                    <label for="new-username">Username (admin_ for Admin)</label>
+                                </div>
+                                <div class="input-field mini-field">
+                                    <input type="password" id="new-password" required placeholder=" ">
+                                    <label for="new-password">Password</label>
+                                </div>
+                                <button id="adminRegisterBtn" class="btn-gold-action btn-mini">Create Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: SYSTEM LOGS & REPORTS ── -->
+                <div id="tab-logs" class="tab-content">
+                    <div class="admin-panel-card" style="margin: 0 auto; max-width: 900px;">
+                        <div class="admin-panel-header">
+                            <h3>System Logs & Activity Reports</h3>
+                            <span class="classified-watermark">RESTRICTED ACCESS</span>
+                        </div>
+                        <div class="admin-btn-group" style="margin-bottom: 24px;">
+                            <button id="backupBtn" class="btn-sidebar-sm">Generate Backup & Report</button>
+                            <button id="setupSecurityBtn" class="btn-sidebar-sm outline-btn">Set Security
+                                Questions</button>
+                            <!-- Hidden trigger to keep compatibility with script.js logs event listener -->
+                            <button id="viewLogsBtn" style="display: none;">📜 Audit Logs</button>
+                        </div>
+                        <div id="admin-logs-list" class="users-list-wrapper"></div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: SECURITY MONITOR (ADMIN ONLY) ── -->
+                <div id="tab-security" class="tab-content">
+                    <div class="panel-workspace" style="max-width: 1100px; margin: 0 auto;">
+                        <div class="sec-header">
+                            <div>
+                                <h3 style="margin:0;">Security Monitor &amp; Honeypot</h3>
+                                <p class="desc-text" style="margin:4px 0 0;">Live threat detection, active honeypot containment &amp; request monitoring for AegisGuard.</p>
+                            </div>
+                            <div class="sec-actions">
+                                <button id="secSleepBtn" class="btn-sidebar-sm outline-btn" type="button">Tarpit Sleep: ON</button>
+                                <button id="secRefreshBtn" class="btn-sidebar-sm" type="button">Refresh</button>
+                                <button id="secResetBtn" class="btn-sidebar-sm sec-btn-danger" type="button">Reset</button>
+                            </div>
+                        </div>
+
+                        <!-- 4 Simple KPI Cards -->
+                        <div class="sec-kpi-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📡</div>
+                                <div>
+                                    <div class="stat-value" id="sec-total">0</div>
+                                    <div class="stat-label">Requests Checked</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🛑</div>
+                                <div>
+                                    <div class="stat-value amber-text" id="sec-blocked">0</div>
+                                    <div class="stat-label">Blocked Attacks</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🍯</div>
+                                <div>
+                                    <div class="stat-value red-text" id="sec-trapped">0</div>
+                                    <div class="stat-label">Trapped in Maze</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🌐</div>
+                                <div>
+                                    <div class="stat-value green-text" id="sec-ips">0</div>
+                                    <div class="stat-label">Tracked IPs</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Attack Feed (Simple Table) -->
+                        <div class="sec-card">
+                            <div class="sec-card-title">Live Activity Feed</div>
+                            <div class="sec-table-wrap">
+                                <table class="sec-table">
+                                    <thead>
+                                        <tr>
+                                            <th>IP Address</th>
+                                            <th>Request</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                            <th>Delay</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sec-feed-body">
+                                        <tr><td colspan="5" class="sec-empty">No attacks recorded yet. Try visiting <code>/.env</code> or <code>/admin</code> from another tab!</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Simple DSA Snapshot (Clean Toggle Tabs) -->
+                        <div class="sec-card">
+                            <div class="sec-dsa-tabs">
+                                <button class="sec-dsa-tab active" data-dsa="ips" type="button">Tracked IPs (Hash Map)</button>
+                                <button class="sec-dsa-tab" data-dsa="alerts" type="button">Top Alerts (Min-Heap)</button>
+                                <button class="sec-dsa-tab" data-dsa="maze" type="button">Decoy Maze (Tree/Graph)</button>
+                                <button class="sec-dsa-tab" data-dsa="report" type="button">Report</button>
+                            </div>
+                            <div id="sec-dsa-content" class="sec-dsa-body"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: SETTINGS & SECURITY ── -->
+                <div id="tab-settings" class="tab-content">
+                    <div class="panel-workspace" style="max-width: 600px; margin: 0 auto;">
+                        <h3>Account Settings</h3>
+                        <p class="desc-text">Manage your secure session password and recovery configuration.</p>
+
+                        <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 10px;">
+                            <div
+                                style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+                                <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 0.95em;">🔑 Change
+                                    Password</h4>
+                                <p style="font-size: 0.8em; color: var(--text-muted); margin-bottom: 16px;">Update your
+                                    access authorization credentials regularly.</p>
+                                <button id="changePassBtn" class="btn-gold-action"
+                                    style="max-width: 200px; padding: 10px 16px; font-size: 0.8em;">Change
+                                    Password</button>
+                            </div>
+
+                            <div id="settings-admin-only"
+                                style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: none;">
+                                <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 0.95em;">🛡️ Security
+                                    Questions</h4>
+                                <p style="font-size: 0.8em; color: var(--text-muted); margin-bottom: 16px;">Configure
+                                    recovery questions for emergency system lockouts.</p>
+                                <button id="setupSecurityBtn2" class="btn-sidebar-sm"
+                                    style="padding: 10px 16px; font-size: 0.8em;">Configure Questions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-pass-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:1000; display:none; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:90%; max-width:400px; border-color:#0EA5E9; box-shadow: 0 0 30px rgba(14, 165, 233, 0.2);">
+            <h3 style="color:#2DD4BF; margin-bottom:5px;">🔑 Change Password</h3>
+            <p style="color:#8B9BB4; font-size:0.85em; margin-bottom:20px;">Logged in as: <span id="cp-username"
+                    style="color:#fff;"></span></p>
+            <div class="input-group" id="cp-old-group">
+                <label>Current Password</label>
+                <input type="password" id="cp-old" placeholder="••••••••">
+            </div>
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="cp-new" placeholder="Min. 4 characters">
+            </div>
+            <div class="input-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="cp-confirm" placeholder="Repeat new password">
+            </div>
+            <div id="cp-msg" style="color:#EF4444; font-size:0.85em; margin-bottom:10px; min-height:18px;"></div>
+            <div style="display:flex; gap:10px;">
+                <button id="cp-cancel" class="btn-sm"
+                    style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer; border-radius:8px;">Cancel</button>
+                <button id="cp-submit" class="btn-primary btn-sm" style="flex:2;">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Viewer Modal -->
+    <div id="file-viewer-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:80%; max-width:600px; position:relative; box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);">
+            <button
+                onclick="document.getElementById('file-viewer-modal').classList.add('hidden'); document.getElementById('file-viewer-modal').style.display='none';"
+                style="position:absolute; top:15px; right:20px; background:transparent; border:none; color:#fff; font-size:1.8em; cursor:pointer;">&times;</button>
+            <h3 id="viewer-title" style="color:#2DD4BF; margin-bottom:15px;">File Viewer</h3>
+            <pre id="viewer-content"
+                style="background:#030B14; padding:15px; border-radius:8px; color:#fff; white-space:pre-wrap; overflow-y:auto; max-height:50vh; font-family:monospace; border:1px solid rgba(255,255,255,0.05);"></pre>
+        </div>
+    </div>
+
+    <!-- Account Locked Modal -->
+    <div id="locked-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(239, 68, 68, 0.1); backdrop-filter: blur(5px); z-index:1000; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:90%; max-width:450px; border-color:#EF4444; text-align:center; box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);">
+            <div style="font-size:3em; margin-bottom:10px;">🚨</div>
+            <h2 style="color:#FCA5A5; margin-bottom:10px;">SECURITY LOCKOUT</h2>
+            <p style="color:#8B9BB4; margin-bottom:20px; font-size:0.95em;">Your account <strong id="locked-username"
+                    style="color:#fff;"></strong> has been blocked due to multiple failed login attempts.</p>
+            <div style="background:#111A2A; padding:15px; border-radius:8px; margin-bottom:20px; text-align:left;">
+                <p style="color:#EF4444; font-size:0.9em; margin-bottom:5px;"><strong>Reason:</strong> Intrusion
+                    Detection</p>
+                <p style="color:#8B9BB4; font-size:0.9em;"><strong>Timestamp:</strong> <span id="locked-time"></span>
+                </p>
+            </div>
+            <textarea id="unlock-reason" placeholder="State your reason for unlock request..."
+                style="width:100%; height:80px; margin-bottom:15px; background:#030B14; border:1px solid rgba(239,68,68,0.3); color:#fff; padding:10px; border-radius:6px; resize:none;"
+                required></textarea>
+            <div style="display:flex; gap:10px;">
+                <button
+                    onclick="document.getElementById('locked-modal').classList.add('hidden'); document.getElementById('locked-modal').style.display='none';"
+                    class="btn-sm"
+                    style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer;">Cancel</button>
+                <button id="submitUnlockBtn" class="btn-primary btn-sm"
+                    style="flex:2; background:#EF4444; color:#fff; border:none;">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unlock Timer Selector Modal -->
+    <div id="timer-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(5px); z-index:1001; display:none; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:90%; max-width:400px; border-color:#2DD4BF; box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);">
+            <h3 style="color:#2DD4BF; margin-bottom:10px;">🕒 Set Access Duration</h3>
+            <p style="color:#8B9BB4; font-size:0.85em; margin-bottom:20px;">Choose how long <strong
+                    id="timer-target-user" style="color:#fff;"></strong> will have access before their account locks
+                automatically.</p>
+
+            <div class="input-group">
+                <label>Preset Duration</label>
+                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-bottom:15px;">
+                    <button class="btn-timer-preset btn-sm" data-mins="1"
+                        style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; cursor:pointer; padding:6px; border-radius:6px;">1
+                        Min</button>
+                    <button class="btn-timer-preset btn-sm" data-mins="15"
+                        style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; cursor:pointer; padding:6px; border-radius:6px;">15
+                        Min</button>
+                    <button class="btn-timer-preset btn-sm" data-mins="60"
+                        style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; cursor:pointer; padding:6px; border-radius:6px;">1
+                        Hour</button>
+                    <button class="btn-timer-preset btn-sm" data-mins="0"
+                        style="background:rgba(45,212,191,0.1); border:1px solid #2DD4BF; color:#2DD4BF; cursor:pointer; padding:6px; border-radius:6px; font-weight:bold;">Infinity</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Custom Duration (Minutes)</label>
+                <input type="number" id="timer-custom-minutes" placeholder="Enter minutes (e.g. 5, 120)" min="1"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+            </div>
+
+            <div class="input-group" style="margin-top:15px;">
+                <label style="color:#2DD4BF; font-weight:600;">🔑 Set New Password for User (Optional)</label>
+                <input type="text" id="timer-new-password" placeholder="Enter new password (e.g. user123)"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(45,212,191,0.3); color:#fff; border-radius:6px; box-sizing:border-box;">
+                <div style="font-size:0.75em; color:#8B9BB4; margin-top:4px;">If filled, user's password will be updated to this value upon unlock.</div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button id="timer-cancel" class="btn-sm"
+                    style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer; border-radius:8px;">Cancel</button>
+                <button id="timer-submit" class="btn-primary btn-sm" style="flex:2;">Confirm & Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(5px); z-index:1002; display:none; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:90%; max-width:400px; border-color:#2DD4BF; box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);">
+            <h3 style="color:#2DD4BF; margin-bottom:10px;">Forgot Password (Admin)</h3>
+
+            <div id="fp-step1">
+                <div class="input-group">
+                    <label>Admin Username</label>
+                    <input type="text" id="fp-username" placeholder="Enter admin username"
+                        style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+                </div>
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                    <button id="fp-cancel1" class="btn-sm"
+                        style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer; border-radius:8px;">Cancel</button>
+                    <button id="fp-next" class="btn-primary btn-sm" style="flex:2;">Next</button>
+                </div>
+            </div>
+
+            <div id="fp-step2" style="display:none;">
+                <p style="color:#8B9BB4; font-size:0.85em; margin-bottom:15px;">Answer your security questions to log
+                    in.</p>
+                <div class="input-group">
+                    <label id="fp-lbl-q1">Question 1</label>
+                    <input type="text" id="fp-a1"
+                        style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+                </div>
+                <div class="input-group">
+                    <label id="fp-lbl-q2">Question 2</label>
+                    <input type="text" id="fp-a2"
+                        style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+                </div>
+                <div class="input-group">
+                    <label id="fp-lbl-q3">Question 3</label>
+                    <input type="text" id="fp-a3"
+                        style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+                </div>
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                    <button id="fp-cancel2" class="btn-sm"
+                        style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer; border-radius:8px;">Cancel</button>
+                    <button id="fp-verify" class="btn-primary btn-sm" style="flex:2;">Verify & Login</button>
+                </div>
+            </div>
+            <div id="fp-msg" style="color:#EF4444; font-size:0.85em; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- Setup Security Questions Modal -->
+    <div id="setup-security-modal" class="hidden"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(5px); z-index:1002; display:none; align-items:center; justify-content:center;">
+        <div class="panel"
+            style="width:90%; max-width:500px; border-color:#2DD4BF; box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);">
+            <h3 style="color:#2DD4BF; margin-bottom:10px;">🔐 Set Security Questions</h3>
+            <p style="color:#8B9BB4; font-size:0.85em; margin-bottom:15px;">Set 3 security questions to recover your
+                account if you forget your password.</p>
+
+            <div class="input-group">
+                <input type="text" id="ss-q1" placeholder="Question 1 (e.g. What is your pet's name?)"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box; margin-bottom:5px;">
+                <input type="text" id="ss-a1" placeholder="Answer 1"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+            </div>
+            <div class="input-group">
+                <input type="text" id="ss-q2" placeholder="Question 2 (e.g. What city were you born in?)"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box; margin-bottom:5px;">
+                <input type="text" id="ss-a2" placeholder="Answer 2"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+            </div>
+            <div class="input-group">
+                <input type="text" id="ss-q3" placeholder="Question 3 (e.g. What is your favorite food?)"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box; margin-bottom:5px;">
+                <input type="text" id="ss-a3" placeholder="Answer 3"
+                    style="width:100%; padding:10px; background:#030B14; border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:6px; box-sizing:border-box;">
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button id="ss-cancel" class="btn-sm"
+                    style="flex:1; background:transparent; border:1px solid #8B9BB4; color:#8B9BB4; cursor:pointer; border-radius:8px;">Cancel</button>
+                <button id="ss-submit" class="btn-primary btn-sm" style="flex:2;">Save Questions</button>
+            </div>
+            <div id="ss-msg" style="color:#2DD4BF; font-size:0.85em; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

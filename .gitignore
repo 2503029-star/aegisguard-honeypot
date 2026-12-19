@@ -1,0 +1,21 @@
+# Compiled binaries & object files (built fresh inside Docker)
+*.exe
+*.o
+*.out
+
+# Large local SQLite databases (GitHub rejects files > 100MB; app auto-creates & seeds DB on startup)
+*.db
+*.db-wal
+*.db-shm
+
+# Runtime logs & generated reports
+*.jsonl
+PAMS/backend/system_log.txt
+PAMS/backend/activity_report.txt
+PAMS/backend/security_report.txt
+
+# Editor / OS temp files
+.vscode/
+~$*
+.DS_Store
+Thumbs.db
